@@ -178,6 +178,23 @@ make eval-retrieval   # Recall@k / MRR / nDCG, hybrid vs vector vs BM25, rerank 
 Method and results: [`docs/evaluation.md`](docs/evaluation.md). Scorecards and the summary the UI shows:
 [`eval/results/`](eval/results/).
 
+### Results at a glance
+
+Final scenario run (v6, 48 cases): **46 pass (95.8%)**. Retrieval: hybrid search reaches Recall@5 0.777 with no
+filter violations. Speech recognition: overall WER **5.1%** on 80 clips from 5 speakers.
+
+| Scenario pass rate by category (v6) | Scenario pass rate by scorecard version |
+|---|---|
+| <img src="docs/assets/eval_scenarios_by_category.png" width="440" alt="Scenario pass rate by category"> | <img src="docs/assets/eval_scenarios_by_version.png" width="440" alt="Scenario pass rate by version"> |
+
+| Retrieval ablation | Recall@5 by query category |
+|---|---|
+| <img src="docs/assets/eval_retrieval_ablation.png" width="440" alt="Retrieval ablation"> | <img src="docs/assets/eval_retrieval_by_category.png" width="440" alt="Recall at 5 by category"> |
+
+<p align="center"><img src="docs/assets/eval_voice_wer.png" width="520" alt="Word error rate per speaker and noise level"></p>
+
+The figures are drawn from `eval/results/` by [`eval/make_figures.py`](eval/make_figures.py).
+
 ## Troubleshooting
 
 | Symptom | Fix |
