@@ -39,6 +39,8 @@ _UNITS = {w: i for i, w in enumerate(
 _TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
 
 
+# I normalise number words to digits on both sides, otherwise "twenty five" vs "25" counts as two errors and
+# inflates WER for the price sentences, which is not a real transcription mistake.
 def numbers_to_digits(words: list[str]) -> list[str]:
     out, i = [], 0
     while i < len(words):

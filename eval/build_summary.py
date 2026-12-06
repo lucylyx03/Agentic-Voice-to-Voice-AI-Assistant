@@ -30,6 +30,7 @@ def main() -> None:
     ret = json.loads((RES / "retrieval_ablation.json").read_text())["configs"]["hybrid"]
     pa_path = RES / f"proofagent_{tag}.json"
     pa = json.loads(pa_path.read_text()) if pa_path.exists() else None
+    # Failure summaries are written by hand in failure_notes.yaml: the raw scenario detail is too terse for the UI tab.
     notes = yaml.safe_load((ROOT / "failure_notes.yaml").read_text())
     fixed = {c for c in args.fixed.split(",") if c}
 
@@ -57,6 +58,7 @@ def main() -> None:
     cat = {c: round(v, 3) for c, v in scn["pass_rate_by_category"].items()}
     counts = scn["first_failed_stage_counts"]
     total = scn["cases_run"]
+    # Per-stage pass rate = share of cases whose FIRST failing stage is not this one, so each failure counts once.
     stages = ["Router", "Planner", "RAG/MCP", "Answerer", "Guardrail", "TTS"]
     by_stage = {s: round(1 - counts.get(s, 0) / total, 3) for s in stages}
     sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()

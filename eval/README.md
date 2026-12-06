@@ -12,3 +12,28 @@
 | `results/` | Committed scorecards: ProofAgent JSON/Markdown reports, scenario results, retrieval tables, and **`summary.json`** (`EvalSummary`, rendered by D (T0MYYY)'s UI) |
 
 See `docs/evaluation.md` for the commands, methodology and failure analysis.
+
+## Results at a glance (final run, v6)
+
+| Area | Metric | Result |
+|---|---|---|
+| Scenario suite (48 cases) | Pass rate | **95.8%** (46/48); every category 100% except `constraints` at 75% |
+| Retrieval (hybrid) | Recall@5 / MRR@10 / nDCG@10 | 0.777 / 0.854 / 0.783 |
+| Retrieval (hybrid) | Filter violations | 0.0% across all configs |
+| Voice (80 clips, 5 speakers) | Overall WER | **5.1%** (quiet 4.5%, noisy 5.6%), median ASR latency 1.3 s |
+| Voice vs text | `voi-001`, `voi-002` | typed and spoken both pass, 10/10 clips each |
+
+The two remaining scenario failures are `cons-004` and `cons-006`. Both are written up in
+`failure_notes.yaml` and in `docs/evaluation.md`.
+
+## Notes on how I built the evaluation
+
+- **Hybrid search won the ablation, but only narrowly over vector.** BM25 is much faster but weak on
+  ASR-style queries (Recall@5 0.51), which is the case that matters for a voice assistant.
+- **Retrieval labels come from an LLM judge, not humans.** I pooled the top 10 of bm25, vector and hybrid so
+  the judge sees what every system returns. The numbers are good for comparing configs, less so as absolute scores.
+- **Scenarios are attributed to the first stage that fails** (Router, Planner, RAG/MCP, Answerer, Guardrail, TTS).
+  That is why a failure points to a fix instead of just lowering a pass rate.
+- **Intermittent failures are kept, not hidden.** `cons-006` fails in 2 of 9 runs, so I report it as intermittent.
+- **Speaker WER is uneven** (1.2% to 10.4%). With one speaker per accent group, I treat it as a sign of ASR
+  sensitivity to accent, not as a ranking of people.

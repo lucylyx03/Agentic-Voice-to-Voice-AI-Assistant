@@ -58,6 +58,8 @@ def pct(xs: list[float], q: float) -> float:
     return xs[min(len(xs) - 1, int(round(q * (len(xs) - 1))))]
 
 
+# Filter violations are counted over every returned hit, not only relevant ones: a hard filter (budget, age,
+# material) must never leak a wrong product, whatever its rank.
 def run_config(queries: list[dict], mode: str, rerank: bool, catalog: pd.DataFrame) -> dict:
     recall, mrr, nd, lat, zero, viol, n_hits = [], [], [], [], 0, 0, 0
     best_scores_nc, per_query = [], []
@@ -93,6 +95,8 @@ def run_config(queries: list[dict], mode: str, rerank: bool, catalog: pd.DataFra
     }
 
 
+# Not part of run_config on purpose: the per-category table only needs Recall@5, and keeping it separate
+# means the main metrics do not depend on how the query categories are labelled.
 def by_category(queries: list[dict], mode: str, rerank: bool) -> dict[str, float]:
     cats: dict[str, list[float]] = {}
     for q in queries:
