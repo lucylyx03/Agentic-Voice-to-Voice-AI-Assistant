@@ -35,5 +35,5 @@ The two remaining scenario failures are `cons-004` and `cons-006`. Both are writ
 - **Scenarios are attributed to the first stage that fails** (Router, Planner, RAG/MCP, Answerer, Guardrail, TTS).
   That is why a failure points to a fix instead of just lowering a pass rate.
 - **Intermittent failures are kept, not hidden.** `cons-006` fails in 2 of 9 runs, so I report it as intermittent.
-- **Speaker WER is uneven** (1.2% to 10.4%). With only 5 speakers and 16 clips each, I read it as a rough signal about accent
-  sensitivity (see `audio/speakers.csv`), not as a ranking of people.
+- **Speaker WER is uneven** (1.2% to 10.4%). With only 5 speakers and 16 clips each, I read it as a rough signal about speaker-to-speaker
+  variation (all five are non-native speakers, see `audio/speakers.csv`), not as a ranking of people.
